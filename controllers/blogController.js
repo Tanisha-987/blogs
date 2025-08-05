@@ -6,7 +6,7 @@ const User = require("../models/userModel");
 exports.CreateBlog = async (req, res) => {
     try {
         const { title, content, description, user } = req.body;
-        const image = req.file.path
+        const image = req.file.path.replace(/\\/g, "/");
 
         if (!title || !content || !description || !user) {
             return res.status(400).json({ message: "All fields are required" });
